@@ -1,0 +1,33 @@
+# Dependencies
+node_modules
+.bun-install
+.bun-tmp
+
+# Build output
+out
+dist
+*.tsbuildinfo
+
+# Test / coverage
+coverage
+
+# Secrets
+.env
+.env.local
+.env.*.local
+
+# Editor / OS junk
+.DS_Store
+.vscode
+.idea
+*.swp
+
+# Logs
+*.log
+npm-debug.log*
+yarn-error.log*
+bun-debug.log*
+
+# Misc
+.tmp/
+.cache/

@@ -1,0 +1,286 @@
+:root {
+  color: #161616;
+  background: transparent;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button {
+  min-height: 44px;
+  border: 1px solid #c8c8c8;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #161616;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:disabled {
+  color: #777777;
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+button:not(:disabled):hover {
+  border-color: #2563eb;
+}
+
+.settings-shell {
+  min-height: 100vh;
+  padding: 24px;
+  background:
+    linear-gradient(180deg, #f7f7f4 0%, #ffffff 44%),
+    #ffffff;
+}
+
+.settings-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.eyebrow,
+.panel-label {
+  margin: 0 0 6px;
+  color: #6d6d6d;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.05;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.status-pill {
+  flex: 0 0 auto;
+  border-radius: 999px;
+  padding: 7px 11px;
+  background: #eeeeee;
+  color: #555555;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.status-pill.connected {
+  background: #dff5e6;
+  color: #176c32;
+}
+
+.panel,
+.error-panel {
+  border: 1px solid #deded8;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 16px;
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.04);
+}
+
+.panel + .panel,
+.error-panel + .panel {
+  margin-top: 12px;
+}
+
+.account-panel {
+  margin-bottom: 12px;
+}
+
+.account-name {
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.account-detail {
+  color: #5e5e5e;
+  font-size: 0.92rem;
+}
+
+.muted-panel {
+  color: #5f5f5f;
+}
+
+.error-panel {
+  margin-bottom: 12px;
+  border-color: #ffc4a3;
+  background: #fff4ec;
+  color: #8f3a07;
+  font-weight: 700;
+}
+
+.button-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.primary-button {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.settings-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.text-button {
+  min-height: auto;
+  border: 0;
+  background: transparent;
+  color: #666666;
+  padding: 8px;
+}
+
+.banner-shell {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.tow-assembly {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-left: auto;
+  padding-left: 8px;
+  animation: fly-left var(--banner-duration, 14000ms) linear forwards;
+  animation-delay: var(--banner-delay, 0ms);
+}
+
+.tow-plane {
+  flex: 0 0 auto;
+  width: 96px;
+  height: 56px;
+  filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.2));
+  transform-origin: 50% 70%;
+  animation: plane-bob 1.6s ease-in-out infinite;
+}
+
+.tow-rope {
+  flex: 0 0 110px;
+  height: 30px;
+  align-self: center;
+  margin: 0 -2px;
+  animation: rope-sway 2.4s ease-in-out infinite;
+}
+
+.flying-banner {
+  flex: 0 0 auto;
+  width: clamp(420px, 48vw, 760px);
+  border: 2px solid #161616;
+  border-radius: 8px;
+  background: #fff6bf;
+  color: #111111;
+  box-shadow: 0 18px 44px rgb(0 0 0 / 0.24);
+  padding: 13px 18px 14px;
+  transform-origin: left center;
+  animation: banner-sway 2.4s ease-in-out infinite;
+}
+
+.banner-kicker {
+  color: #9a4100;
+  font-size: 0.8rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.banner-title {
+  font-size: 1.35rem;
+  font-weight: 900;
+  line-height: 1.1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.banner-time {
+  margin-top: 2px;
+  color: #353535;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+@keyframes fly-left {
+  from {
+    transform: translateX(100vw);
+  }
+  to {
+    transform: translateX(calc(-100vw - 100%));
+  }
+}
+
+@keyframes plane-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.2deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(1.2deg);
+  }
+}
+
+@keyframes rope-sway {
+  0%,
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+  50% {
+    transform: translateY(2px) scaleY(1.1);
+  }
+}
+
+@keyframes banner-sway {
+  0%,
+  100% {
+    transform: rotate(-0.6deg) translateY(0);
+  }
+  50% {
+    transform: rotate(0.6deg) translateY(2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tow-assembly {
+    animation: none;
+    transform: translateX(0);
+  }
+  .tow-plane,
+  .tow-rope,
+  .flying-banner {
+    animation: none;
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "name": "outlook-meeting-banner",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Linux desktop app that shows a flying banner when an Outlook meeting is about to start.",
+  "keywords": [
+    "electron",
+    "outlook",
+    "calendar",
+    "microsoft-graph",
+    "ics",
+    "linux",
+    "desktop",
+    "react",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "Mark Reuter <mark@otomatika.com>",
+  "homepage": "https://github.com/0xmmreuter/outlook-meeting-banner#readme",
+  "bugs": {
+    "url": "https://github.com/0xmmreuter/outlook-meeting-banner/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/0xmmreuter/outlook-meeting-banner.git"
+  },
+  "main": "out/main/index.js",
+  "packageManager": "bun@1.2.19",
+  "type": "module",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "tsc --noEmit && electron-vite build",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@azure/msal-node": "^3.7.3",
+    "@azure/msal-node-extensions": "^1.5.17",
+    "dotenv": "^16.4.7",
+    "electron-log": "^5.2.4",
+    "node-ical": "^0.26.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.1.0",
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^33.2.1",
+    "electron-vite": "^2.3.0",
+    "jsdom": "^25.0.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "vitest": "^2.1.8"
+  },
+  "trustedDependencies": [
+    "@azure/msal-node-extensions",
+    "@azure/msal-node-runtime",
+    "electron",
+    "esbuild",
+    "keytar"
+  ]
+}
